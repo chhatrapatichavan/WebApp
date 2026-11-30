@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweetshop.com - Sign Up</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #000000; }
+header { background-color: #ffffff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+#brand { font-size: 28px; font-weight: bold; color: #0066cc; margin: 0; }
+header p { font-size: 14px; color: #666; margin: 0; }
+nav { background-color: #0066cc; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+#menu { display: flex; list-style: none; gap: 0; flex-wrap: wrap; }
+#menu a { text-decoration: none; color: #000000; font-family: sans-serif; padding: 12px 20px; background-color: #ffffff; transition: background-color 0.3s; display: inline-block; }
+#menu a:hover { background-color: #e6f0ff; }
+.auth-container { max-width: 480px; margin: 50px auto; background: #ffffff; border: 1px solid #ccc; border-radius: 10px; padding: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.auth-container h1 { color: #0066cc; margin-bottom: 10px; text-align: center; font-family: "Georgia", serif; }
+.auth-container .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+.form-group input { width: 100%; height: 42px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+.form-group input:focus { outline: none; border-color: #0066cc; box-shadow: 0 0 0 3px rgba(0,102,204,0.15); }
+.form-group input.invalid { border-color: #dc3545; }
+.field-error { color: #dc3545; font-size: 13px; margin-top: 4px; min-height: 16px; }
+.password-wrapper { position: relative; }
+.toggle-pw { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #0066cc; font-size: 14px; }
+.strength-bar { height: 6px; border-radius: 3px; margin-top: 8px; background: #e0e0e0; overflow: hidden; }
+.strength-bar-fill { height: 100%; width: 0%; transition: width 0.3s, background 0.3s; }
+.strength-text { font-size: 13px; margin-top: 4px; color: #666; }
+.btn-primary { width: 100%; padding: 14px; font-size: 16px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+.btn-primary:hover { background-color: #004499; }
+.btn-primary:disabled { background-color: #999; cursor: not-allowed; }
+.auth-footer { text-align: center; margin-top: 20px; color: #666; }
+.auth-footer a { color: #0066cc; text-decoration: none; font-weight: bold; }
+.alert { padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+.alert.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+@media (max-width: 600px) {
+    .auth-container { margin: 20px; padding: 25px; }
+    header { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="brand">Sweetshop.com</h1>
+<p>the world's largest Sweets & bakeries shop</p>
+</header>
+
+<nav>
+<ul id="menu">
+<li><a href="home index.html">home</a></li>
+<li><a href="sweets.html">sweets</a></li>
+<li><a href="bakeries.html">Bakeries</a></li>
+</ul>
+</nav>
+
+<div class="auth-container">
+<h1>Create Account</h1>
+<p class="subtitle">Join Sweetshop.com to start ordering</p>
+
+<div id="form-alert"></div>
+
+<form id="signup-form" novalidate>
+<div class="form-group">
+<label for="full_name">Full Name</label>
+<input type="text" id="full_name" name="full_name" autocomplete="name">
+<div class="field-error" data-error="full_name"></div>
+</div>
+
+<div class="form-group">
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" autocomplete="email">
+<div class="field-error" data-error="email"></div>
+</div>
+
+<div class="form-group">
+<label for="mobile">Mobile Number</label>
+<input type="tel" id="mobile" name="mobile" maxlength="10" autocomplete="tel">
+<div class="field-error" data-error="mobile"></div>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<div class="password-wrapper">
+<input type="password" id="password" name="password" autocomplete="new-password">
+<button type="button" class="toggle-pw" data-target="password">Show</button>
+</div>
+<div class="strength-bar"><div class="strength-bar-fill" id="strength-fill"></div></div>
+<div class="strength-text" id="strength-text"></div>
+<div class="field-error" data-error="password"></div>
+</div>
+
+<div class="form-group">
+<label for="confirm_password">Confirm Password</label>
+<div class="password-wrapper">
+<input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password">
+<button type="button" class="toggle-pw" data-target="confirm_password">Show</button>
+</div>
+<div class="field-error" data-error="confirm_password"></div>
+</div>
+
+<button type="submit" class="btn-primary" id="signup-btn">Sign Up</button>
+</form>
+
+<p class="auth-footer">Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+<script src="auth.js"></script>
+<script>
+(function() {
+    const form = document.getElementById('signup-form');
+    const alertBox = document.getElementById('form-alert');
+    const btn = document.getElementById('signup-btn');
+    let submitting = false;
+
+    function setError(field, msg) {
+        const err = document.querySelector(`[data-error="${field}"]`);
+        const input = document.getElementById(field);
+        if (err) err.textContent = msg || '';
+        if (input) input.classList.toggle('invalid', !!msg);
+    }
+    function clearAllErrors() {
+        document.querySelectorAll('.field-error').forEach(e => e.textContent = '');
+        document.querySelectorAll('input').forEach(i => i.classList.remove('invalid'));
+    }
+    function showAlert(msg, type) {
+        alertBox.innerHTML = `<div class="alert ${type}">${Sweetshop.escapeHtml(msg)}</div>`;
+    }
+
+    // Toggle password visibility
+    document.querySelectorAll('.toggle-pw').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = document.getElementById(this.dataset.target);
+            const isPw = target.type === 'password';
+            target.type = isPw ? 'text' : 'password';
+            this.textContent = isPw ? 'Hide' : 'Show';
+        });
+    });
+
+    // Password strength
+    const pwInput = document.getElementById('password');
+    const strengthFill = document.getElementById('strength-fill');
+    const strengthText = document.getElementById('strength-text');
+    pwInput.addEventListener('input', function() {
+        const v = this.value;
+        let score = 0;
+        if (v.length >= 6) score++;
+        if (v.length >= 10) score++;
+        if (/[A-Z]/.test(v)) score++;
+        if (/[0-9]/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        const widths = ['0%', '20%', '40%', '60%', '80%', '100%'];
+        const colors = ['#e0e0e0', '#dc3545', '#fd7e14', '#ffc107', '#28a745', '#28a745'];
+        const labels = ['', 'Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+        strengthFill.style.width = widths[score];
+        strengthFill.style.background = colors[score];
+        strengthText.textContent = v ? labels[score] : '';
+    });
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        if (submitting) return;
+        clearAllErrors();
+        alertBox.innerHTML = '';
+
+        const full_name = document.getElementById('full_name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const password = document.getElementById('password').value;
+        const confirm_password = document.getElementById('confirm_password').value;
+
+        let valid = true;
+        if (!full_name) { setError('full_name', 'Full name is required'); valid = false; }
+        if (!email) { setError('email', 'Email is required'); valid = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email', 'Please enter a valid email address'); valid = false; }
+        if (!mobile) { setError('mobile', 'Mobile number is required'); valid = false; }
+        else if (!/^\d{10}$/.test(mobile)) { setError('mobile', 'Please enter a valid 10-digit mobile number'); valid = false; }
+        if (!password) { setError('password', 'Password is required'); valid = false; }
+        else if (password.length < 6) { setError('password', 'Password must be at least 6 characters'); valid = false; }
+        if (!confirm_password) { setError('confirm_password', 'Please confirm your password'); valid = false; }
+        else if (password !== confirm_password) { setError('confirm_password', 'Passwords do not match'); valid = false; }
+
+        if (!valid) return;
+
+        submitting = true;
+        btn.disabled = true;
+        btn.textContent = 'Creating account...';
+
+        try {
+            await Sweetshop.api('/api/signup', {
+                method: 'POST',
+                body: { full_name, email, mobile, password }
+            });
+            showAlert('Account created successfully! Redirecting...', 'success');
+            await Sweetshop.loadUser();
+            setTimeout(() => {
+                const pending = Sweetshop.getPendingOrder();
+                if (pending) window.location.href = 'home index.html#frm_box';
+                else window.location.href = 'home index.html';
+            }, 1000);
+        } catch (err) {
+            showAlert(err.message || 'Registration failed. Please try again.', 'error');
+            btn.disabled = false;
+            btn.textContent = 'Sign Up';
+            submitting = false;
+        }
+    });
+})();
+</script>
+</body>
+</html>

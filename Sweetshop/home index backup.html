@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweetshop.com - Home</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#brand {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0066cc;
+    margin: 0;
+}
+
+header p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+nav {
+    background-color: #0066cc;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.search-container {
+    display: flex;
+    gap: 5px;
+}
+
+#search {
+    width: 300px;
+    height: 40px;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+}
+
+#search-btn {
+    width: 100px;
+    height: 40px;
+    font-size: 16px;
+    border: none;
+    background-color: #004499;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+#search-btn:hover {
+    background-color: #003377;
+}
+
+#menu {
+    display: flex;
+    list-style: none;
+    gap: 0;
+}
+
+#menu a {
+    text-decoration: none;
+    color: #000000;
+    font-family: sans-serif;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    transition: background-color 0.3s;
+}
+
+#menu a:hover {
+    background-color: #e6f0ff;
+}
+
+section {
+    padding: 40px 30px;
+    border: 1px solid #0066cc;
+    margin: 20px;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+.hero-banner h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-banner p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.service-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.service-card {
+    background-color: #f8f9fa;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid #0066cc;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,102,204,0.3);
+}
+
+.service-card h3 {
+    color: #0066cc;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 16px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #0066cc;
+    margin-bottom: 40px;
+    font-family: 'Georgia', serif;
+}
+
+.popular-sweets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.popular-sweet-card {
+    background-color: #000000;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.popular-sweet-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    border-radius: 5px;
+}
+
+.rate-list-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.rate-table {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.rate-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rate-table th {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 15px;
+    font-size: 18px;
+    font-family: 'Georgia', serif;
+}
+
+.rate-table td {
+    padding: 12px 15px;
+    border-bottom: 2px solid #ffffff;
+    background-color: #0066cc;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.order-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+legend {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    color: #0066cc;
+    padding: 0 10px;
+}
+
+#Order_online {
+    font-family: sans-serif;
+}
+
+#Order_online label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#input_box {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-family: sans-serif;
+}
+
+#submit_btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #44D63C;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+#submit_btn:hover {
+    background-color: #3bc434;
+}
+
+#abt_us {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 30px;
+    background-color: #f8f9fa;
+}
+
+#abt_title {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: #0066cc;
+    margin-bottom: 20px;
+}
+
+#peragraph {
+    text-align: justify;
+    font-family: sans-serif;
+    line-height: 1.8;
+    color: #333;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.product-card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0066cc;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 20px;
+    color: #000000;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#by_btn {
+    padding: 10px 25px;
+    border: 1px solid #0066cc;
+    background-color: #0066cc;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#by_btn:hover {
+    background-color: #004499;
+}
+
+footer {
+    background-color: #000000;
+    padding: 40px 30px;
+    color: #ffffff;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+#Contact_us {
+    flex: 1;
+    min-width: 300px;
+}
+
+#Contact_title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+#Contact_details {
+    font-family: sans-serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #cccccc;
+}
+
+#social {
+    flex: 1;
+    min-width: 300px;
+    text-align: right;
+}
+
+#social h1 {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#social a {
+    display: inline-block;
+    margin-left: 15px;
+}
+
+#logo {
+    width: 50px;
+    height: 50px;
+    transition: transform 0.3s;
+}
+
+#logo:hover {
+    transform: scale(1.1);
+}
+
+#developer {
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Georgia', serif;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #search {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    #menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    #menu a {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .rate-list-section,
+    .order-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-banner h1 {
+        font-size: 32px;
+    }
+    
+    .hero-banner p {
+        font-size: 16px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    #social {
+        text-align: center;
+    }
+    
+    #social a {
+        margin: 0 10px;
+    }
+}
+
+ 
+ 
+ body{
+ padding:0;
+ margin:0;}
+ 
+ 
+ 
+ 
+#brand{
+padding:0;
+margin:0;
+font-family:sans-serif;
+float:left;
+margin-left:24px;
+} 
+ 
+ 
+ p{
+ float:right;
+ margin:0;
+ padding;0;
+ margin-top:10px;
+ font-family:century gothic;
+ margin-right:24px;}
+ 
+nav{
+width:100%;
+height:106px;
+background-color:blue;
+float:left;
+box-sizing:border-box;
+padding:30px;
+
+}
+ 
+#search{
+ width:400px;
+ height:40px;
+ float:left;
+ box-sizing:border-box;
+ padding:10px;
+ font-size:16px;
+ border:none;
+ }
+
+
+
+#search-btn{
+width:100px;
+ height:40px;
+ float:left;
+ box-sizing:border-box;
+font-size:16px;
+border:none;
+margin-left:3px;
+}
+ 
+ 
+ #menu{
+ width:600px;
+ height:40px;
+ box-sizing:border-box;
+ float:right;
+ }
+ 
+ #item{
+ background-color:white;
+ text-align:center;
+ width:20%;
+ }
+ 
+ 
+a{
+text-decoration:none;
+color:black;
+font-family:sens-serif;} 
+
+
+                           
+ 
+section{
+ width:100%;
+ height:1650px;
+ float:left;
+ box-sizing:border-box;
+ border-width:1px;
+ border-style:solid;
+ border-color:blue;
+ padding:20px;
+ }
+ 
+ 
+ 
+#address{
+float:left;
+}
+ 
+#Contact{
+ float:right;
+ ;
+ }
+ 
+ 
+ #sweet_box{
+ width:800px;
+ height:550px;
+ float:left;
+ box-sizing:border-box;
+background-color:black;
+padding:25px;
+
+ }
+ 
+ 
+ 
+ 
+ #Popular_Sweet{
+ color:white;
+ text-align:center;
+ font-size:30px;
+ font-family:sens-serif;
+ margin:0;
+ padding:0;
+ }
+ 
+ 
+ 
+ #img{
+ width:350px;
+ height:210px;
+ margin:11px;
+ border-width:3px;
+ border-style:solid;
+ border-color:white;
+box-sizing:border-box;
+ 
+ }
+ 
+ 
+ 
+ 
+ #rate_lis_box{
+ width:500px;
+ height:550px;
+ float:right;
+ margin-left:100px;
+ box-sizing:border-box;
+ }
+ 
+ 
+ 
+ 
+#sweet_name{
+height:50px;
+background-color:black;
+color:white;
+text-align:center;
+font-family:century gothic;
+font-size:25px;
+}
+ 
+ 
+ 
+ 
+#rate_cantent{
+background-color:blue;}
+
+ 
+ 
+ #sweets_name{
+ color:white;
+ font-size:20px;
+ font-family:century gothic;
+ padding:10px;
+ border-bottom-width:2px;
+ border-bottom-style:solid;
+ border-bottom-color:white;
+ }
+ 
+ 
+ 
+ #red{
+ list-style:none;}
+ 
+ 
+ 
+ 
+ fieldset{
+ width: 775px;
+ height:550px;
+ float:left;
+ margin-top:50px;
+ border-width:1px;
+ border-color:#ccc;
+ border-style;solid;
+ }
+ 
+ 
+ 
+ legend{
+ font-family:century gothic;
+ }
+ 
+ 
+ 
+ 
+ #Order_online{
+font-family:sans-serif;
+font-size:17px;
+padding:10px;
+ 
+ }
+ 
+ 
+ 
+ #input_box{
+ width:100%;
+ height:35px;
+ box-sizing:border-Box;
+ border-width:1px;
+ border-style:solid;
+ border-color:#ccc;
+ }
+ 
+ 
+ 
+ textarea{
+ width:100%;
+ height:100px;
+ box-sizing:border-box;
+ border-width:1px;
+ border-style:solid;
+ border-color:#ccc;
+ margin-top:5px;
+ }
+ 
+ 
+ #submit_btn{
+ padding:10px;
+ font-size:15px;
+ float:right;
+ background-color:#44D63C;
+ border-color:#ccc;
+ border-width:1px;
+ border-style:solid;
+ }
+ 
+ 
+#abt_us{
+width:500px;
+height:550px;
+float:right;
+border-color:#ccc;
+border-width:1px;
+border-style:solid;
+margin-top:50px;
+padding:20px;
+box-sizing:border-box;
+} 
+ 
+ 
+ #abt_title{
+text-align:center;
+font-family:century gothic;
+font-size:25px;
+ }
+ 
+ 
+ 
+ 
+ #peragraph{
+ text-align:justify;
+ font-family:sens-serif;
+ line-height:25px;
+ }
+ 
+ 
+ 
+ 
+ 
+ #more_sweet{
+ float:left;
+width:100%;
+box-sizing:border-box;
+ }
+ 
+ 
+ 
+ 
+ #more_sweets{
+ text-align:center;
+ font-family:century gothic;
+ font-size:30px;
+ }
+ 
+ 
+ #Sweets{
+width:219px;
+height:250px;
+border-width:1px;
+box-sizing:border-box;
+border-style:solid;
+border-color:#ccc;
+float:left;
+margin-right:31px;
+
+ }
+#Sweets_end{
+width:219px;
+height:250px;
+border-width:1px;
+box-sizing:border-box;
+border-style:solid;
+border-color:#ccc;
+float:left;
+}
+
+ 
+ 
+ #sweet_pic{
+ width:180px;
+ height:150px;
+ padding:25px;
+ }
+ 
+ 
+ 
+ #by_btn{
+ padding:10px;
+ border-width:1px;
+ border-style:solid;
+ border-color:#ccc;
+ width:100px;
+ background-color:white;
+ }
+ 
+
+
+
+
+
+
+footer{
+width:100%;
+height:250px;
+box-sizing:border-box;
+float:left;
+border-width:1px;
+background-color:black;
+border-style:solid;
+}
+
+
+#Contact_us{
+width:400px;
+height:250px;
+box-sizing:border-box;
+float:left;
+padding:10px;
+padding-left:30px;
+ }
+ 
+ 
+ 
+ #social{
+width:300px;
+height:250px;
+box-sizing:border-box;
+float:right;
+
+
+ }
+ 
+ 
+ 
+ 
+ #Contact_title{
+ color:white;
+ font-family:sans-serif;
+ 
+ }
+ 
+ #Contact_details{
+ color:white;
+ font-family:sans-serif;
+ font-size:20px;
+ font-style:normal;
+ margin-bottom:10px;
+ 
+ }
+ 
+
+
+#logo{
+width:60px;
+}
+
+ 
+ #developer{
+ float:left;
+ color:white;
+font-family:century gothic;
+margin-top:200px;
+margin-left:250px;
+ }
+ 
+ 
+ 
+</style>
+</head>
+<body>
+
+
+<!--  start header -->
+
+<header>
+<h1 id="brand">Sweetshop.com</h1>
+<p>the world's largest Sweets & bakeries shop</p>
+</header>
+
+
+
+
+<nav>            <!--  start nav means  -->
+<form>
+<input id="search"type="search" name="search" placeholder="search your sweet here"/>
+<input id="search-btn" type="submit" value="search"/>
+</form>
+
+<table id="menu">
+<tr>
+<td id="item"><a href="home index.html">home</a></td>
+<td id="item"><a href="sweets.html">sweets</a></td>
+<td id="item"><a href="bakeries.html">Bakeries</a></td>
+<td id="item"><a href="#abt_us">About us</a></td>
+<td id="item"><a href="#Contact_us">Contact us</a></td>
+</tr>
+</table>
+
+</nav>
+
+
+
+            <!--  start section -->
+<section>
+	<address id="address">
+	Vanue: Adity garden city .......pune
+	</address>
+
+	<address id="Contact">
+	Order online : +91 9322....00 , +91 9422....79
+	</address><br><br>
+	
+	
+	
+	<!--  creat sweet box -->
+<div id="sweet_box">    
+	<h1 id="Popular_Sweet" >Our Popular Sweets</h1>
+	<img src="chavan/a.jpg" alt="a" id="img"/>
+	<img src="chavan/b.jpg" alt="a" id="img"/>
+	<img src="chavan/c.jpg" alt="a" id="img"/>
+	<img src="chavan/d.jpg" alt="a" id="img"/>
+</div>
+
+
+
+
+
+<table id="rate_lis_box" >    <!--  rate list box -->
+
+	<tr>
+		<td id="sweet_name">Sweet name</td>
+		<td id="sweet_name">Sweet price</td>
+	</tr>
+	
+	<tr>
+	   <td id="rate_cantent">
+			<ol>
+			<li id="sweets_name">laddo</li>
+			<li id="sweets_name">rasgulla</li>
+			<li id="sweets_name">barfee</li>
+			<li id="sweets_name">Gulab jamun</li>
+			<li id="sweets_name">Jalebi</li>
+			<li id="sweets_name">Barfi</li>
+			<li id="sweets_name">Kaju katli</li>
+			<li id="sweets_name">Besan chakki</li>
+			<li id="sweets_name">Peda</li>
+			<li id="sweets_name">Kalakand</li>
+			</ol>	
+	   </td>
+		
+		
+	   <td id="rate_cantent">
+			<ol id="red">
+			<li id="sweets_name">200kg</li>
+			<li id="sweets_name">300kg</li>
+			<li id="sweets_name">50kg</li>
+			<li id="sweets_name">150kg</li>
+			<li id="sweets_name">100kg</li>
+			<li id="sweets_name">200kg</li>
+			<li id="sweets_name">500kg</li>
+			<li id="sweets_name">250kg</li>
+			<li id="sweets_name">100kg</li>
+			<li id="sweets_name">400kg</li>
+	   </td>
+	</tr>
+	
+</table>
+
+
+
+
+<fieldset id="frm_box"> <!--  creat fieldset box -->
+<legend>Order online</legend>
+
+<form id="Order_online"> <!-- creat from box means user input box -->
+	Buyer Name<br>
+	<input type="text" name="name" id="input_box"><br><br>
+	Mobile No.<br>
+	<input type="number" name="mobile" id="input_box"><br><br>
+	 Enter Sweet<br>
+		<input type="text" name="enter sweet" id="input_box">
+	<br><br>
+	Quantity<br>
+	<input type="text" name="Quantity" id="input_box">
+	<br><br>
+	Address<br>
+	<textarea>
+	</textarea>
+	<br><br>
+	
+    <input type="submit" value="Order Now!"  id="submit_btn">
+</form>
+</fieldset>   <!--  close fieldset box -->
+
+
+<div id="abt_us">  <!--  creat  sweet About -->
+	<h1 align="center" id="abt_title">About Us</h1>
+	<hr>
+	<p id="peragraph">Welcome to [Your Sweetshop Name], where every bite is a celebration of tradition, love, and flavor. 
+	Nestled in the heart of [Location], we have been delighting taste buds with our wide range of handcrafted sweets and snacks.
+
+	Our journey began with a simple mission: to bring joy to every occasion with 
+	the finest quality sweets made from premium ingredients. Whether it's the timeless charm of traditional Indian mithai,
+	 the crunch of savory snacks, or the innovation of modern desserts, we craft each item with care and passion.
+
+	At [Your Sweetshop Name], we believe that sweets are more than just 
+	food—they're a part of our culture, our festivals, and our everyday lives. 
+	That’s why we strive to preserve authentic recipes while blending in contemporary flavors to cater to every palate.</p>
+</div>
+
+
+
+
+
+
+	<div id="more_sweet"> <!--  creat #box means more Sweet -->
+	<h1 id="more_sweets">More Sweets</h1>
+	</div>
+
+
+	<div id="Sweets">
+	<img src="chavan/sweet/a.png" id="sweet_pic">
+	<center>
+	<a href="#frm_box"><button id="by_btn">By Now</button></a>
+	</center>
+	</div>
+
+
+	<div id="Sweets">
+	<img src="chavan/sweet/b.png" id="sweet_pic">
+	<center>
+	<a href="#frm_box"><button id="by_btn">By Now</button></a>
+	</center>
+	</div>
+
+
+	<div id="Sweets">
+	<img src="chavan/sweet/c.png" id="sweet_pic">
+	<center>
+	<a href="#frm_box"><button id="by_btn">By Now</button></a>
+	</center>
+	</div>
+
+
+	<div id="Sweets">
+	<img src="chavan/sweet/d.png" id="sweet_pic">
+	<center>
+	<a href="#frm_box"><button id="by_btn">By Now</button></a>
+	</center>
+	</div>
+
+
+	<div id="Sweets">
+	<img src="chavan/sweet/e.jpg" id="sweet_pic">
+	<center>
+	<a href="#frm_box"><button id="by_btn">By Now</button></a>
+	</center>
+	</div>
+
+
+	<div id="Sweets_end">
+	<img src="chavan/sweet/f.jpg" id="sweet_pic">
+	<center>
+	<a href="#frm_box"><button id="by_btn">By Now</button></a>
+	</center>
+	</div>
+
+
+</section>   <!--  close section box -->
+
+
+
+
+
+
+
+<!--  start footer box -->
+
+<footer>  
+
+<div id="Contact_us"> <!--  creat Address  -->
+<h1 id="Contact_title">Contact Us </h1>
+<Address id="Contact_details">Website : Sweetshop .com</Address>
+<Address id="Contact_details">Phone No. :+91 933232...</Address>
+<Address id="Contact_details">Address : Adity gardencity pune</Address>
+<Address id="Contact_details">Email id : sweetshop8@gmail.com</Address>
+</div>
+
+
+
+
+<div id="developer"> Developed By : chatrapati</div>
+
+
+
+
+
+
+<div id="social">
+<h1 id="Contact_title">Follow Us </h1>
+ <a href="#"><img src="chavan/fb.png" id="logo"></a>
+ <a href="#"><img src="chavan/li.png" id="logo"></a>
+ <a href="#"><img src="chavan/tw.png" id="logo"></a>
+</div>
+
+
+
+
+
+
+
+
+
+</footer>
+
+</body>
+</html>

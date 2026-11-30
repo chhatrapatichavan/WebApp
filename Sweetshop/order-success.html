@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweetshop.com - Order Success</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #000000; }
+header { background-color: #ffffff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+#brand { font-size: 28px; font-weight: bold; color: #0066cc; margin: 0; }
+header p { font-size: 14px; color: #666; margin: 0; }
+nav { background-color: #0066cc; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+#menu { display: flex; list-style: none; gap: 0; flex-wrap: wrap; }
+#menu a { text-decoration: none; color: #000000; font-family: sans-serif; padding: 12px 20px; background-color: #ffffff; transition: background-color 0.3s; display: inline-block; }
+#menu a:hover { background-color: #e6f0ff; }
+.success-container { max-width: 600px; margin: 50px auto; background: #ffffff; border: 1px solid #ccc; border-radius: 10px; padding: 50px 40px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.check-icon { width: 80px; height: 80px; background: #28a745; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; }
+.check-icon svg { width: 45px; height: 45px; fill: white; }
+.success-container h1 { color: #0066cc; margin-bottom: 10px; font-family: "Georgia", serif; }
+.success-container p { color: #666; margin-bottom: 25px; }
+.order-details { text-align: left; background: #f8f9fa; border-radius: 8px; padding: 25px; margin-bottom: 25px; border-left: 4px solid #0066cc; }
+.order-details h3 { color: #0066cc; margin-bottom: 15px; }
+.detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0e0e0; }
+.detail-row:last-child { border-bottom: none; }
+.detail-row .label { color: #666; }
+.detail-row .value { font-weight: bold; color: #000; }
+.status-badge { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; color: #333; background: #ffc107; }
+.btn-primary { padding: 14px 35px; font-size: 16px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; margin: 5px; }
+.btn-primary:hover { background-color: #004499; }
+.btn-secondary { padding: 14px 35px; font-size: 16px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; margin: 5px; }
+.btn-secondary:hover { background-color: #5a6268; }
+@media (max-width: 600px) {
+    .success-container { margin: 20px; padding: 30px 20px; }
+    header { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="brand">Sweetshop.com</h1>
+<p>the world's largest Sweets & bakeries shop</p>
+</header>
+
+<nav>
+<ul id="menu">
+<li><a href="home index.html">home</a></li>
+<li><a href="sweets.html">sweets</a></li>
+<li><a href="bakeries.html">Bakeries</a></li>
+</ul>
+</nav>
+
+<div class="success-container" id="success-content">
+<div class="check-icon">
+<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+</div>
+<h1>Order Placed Successfully!</h1>
+<p>Thank you for your order. We will contact you shortly to confirm.</p>
+<div class="order-details" id="order-details"></div>
+<div>
+<a href="orders.html" class="btn-primary">View My Orders</a>
+<a href="home index.html" class="btn-secondary">Continue Shopping</a>
+</div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+(async function() {
+    await Sweetshop.loadUser();
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('order_id');
+    const detailsEl = document.getElementById('order-details');
+    const contentEl = document.getElementById('success-content');
+
+    if (!orderId) {
+        contentEl.innerHTML = '<p style="color:#dc3545;">No order information found.</p><a href="home index.html" class="btn-primary">Go Home</a>';
+        return;
+    }
+
+    try {
+        const data = await Sweetshop.api('/api/orders/' + orderId);
+        const o = data.order;
+        const itemsHtml = o.items.map(it =>
+            `<div class="detail-row"><span class="label">${Sweetshop.escapeHtml(it.product_name)} x${it.quantity}</span><span class="value">₹${it.price * it.quantity}</span></div>`
+        ).join('');
+        detailsEl.innerHTML = `
+            <h3>Order Details</h3>
+            <div class="detail-row"><span class="label">Order ID</span><span class="value">${Sweetshop.escapeHtml(o.order_id)}</span></div>
+            <div class="detail-row"><span class="label">Order Date</span><span class="value">${(o.created_at || '').replace('T', ' ').substring(0, 16)}</span></div>
+            <div class="detail-row"><span class="label">Customer</span><span class="value">${Sweetshop.escapeHtml(o.customer_name)}</span></div>
+            <div class="detail-row"><span class="label">Mobile</span><span class="value">${Sweetshop.escapeHtml(o.mobile)}</span></div>
+            <div class="detail-row"><span class="label">Delivery Address</span><span class="value" style="max-width:60%;text-align:right;">${Sweetshop.escapeHtml(o.delivery_address)}</span></div>
+            <div class="detail-row"><span class="label">Payment</span><span class="value">${Sweetshop.escapeHtml(o.payment_method)}</span></div>
+            <div class="detail-row"><span class="label">Status</span><span class="status-badge">${Sweetshop.escapeHtml(o.status)}</span></div>
+            <h3 style="margin-top:15px;">Items</h3>
+            ${itemsHtml}
+            <div class="detail-row" style="border-top:2px solid #0066cc;margin-top:8px;padding-top:12px;"><span class="label" style="font-size:18px;">Total Amount</span><span class="value" style="font-size:20px;color:#0066cc;">₹${o.total_amount}</span></div>
+        `;
+    } catch (err) {
+        detailsEl.innerHTML = `<p style="color:#dc3545;">Could not load order details: ${Sweetshop.escapeHtml(err.message)}</p>`;
+    }
+})();
+</script>
+</body>
+</html>

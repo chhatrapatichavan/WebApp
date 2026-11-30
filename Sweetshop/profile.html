@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweetshop.com - My Profile</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #000000; }
+header { background-color: #ffffff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+#brand { font-size: 28px; font-weight: bold; color: #0066cc; margin: 0; }
+header p { font-size: 14px; color: #666; margin: 0; }
+nav { background-color: #0066cc; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+#menu { display: flex; list-style: none; gap: 0; flex-wrap: wrap; }
+#menu a { text-decoration: none; color: #000000; font-family: sans-serif; padding: 12px 20px; background-color: #ffffff; transition: background-color 0.3s; display: inline-block; }
+#menu a:hover { background-color: #e6f0ff; }
+.container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+.page-title { color: #0066cc; margin-bottom: 30px; font-family: "Georgia", serif; }
+.card { background: #ffffff; border: 1px solid #ccc; border-radius: 10px; padding: 30px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.card h2 { color: #0066cc; margin-bottom: 20px; font-family: "Georgia", serif; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+.form-group input, .form-group textarea { width: 100%; height: 42px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+.form-group textarea { height: 80px; resize: vertical; }
+.form-group input:focus { outline: none; border-color: #0066cc; box-shadow: 0 0 0 3px rgba(0,102,204,0.15); }
+.form-group input.invalid { border-color: #dc3545; }
+.field-error { color: #dc3545; font-size: 13px; margin-top: 4px; min-height: 16px; }
+.password-wrapper { position: relative; }
+.toggle-pw { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #0066cc; font-size: 14px; }
+.btn-primary { padding: 12px 30px; font-size: 16px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-primary:hover { background-color: #004499; }
+.btn-primary:disabled { background-color: #999; cursor: not-allowed; }
+.btn-danger { padding: 8px 16px; font-size: 14px; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.btn-danger:hover { background-color: #c82333; }
+.btn-secondary { padding: 8px 16px; font-size: 14px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.alert { padding: 12px; border-radius: 4px; margin-bottom: 15px; font-size: 14px; }
+.alert.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+.info-item { background: #f8f9fa; padding: 12px; border-radius: 6px; border-left: 4px solid #0066cc; }
+.info-item .label { font-size: 12px; color: #666; text-transform: uppercase; }
+.info-item .value { font-size: 16px; font-weight: bold; color: #000; margin-top: 4px; }
+.address-item { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #0066cc; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.address-item .addr-label { font-weight: bold; color: #0066cc; margin-bottom: 5px; }
+.address-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.add-address { margin-top: 15px; }
+.tabs { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+.tab { padding: 10px 20px; background: #e9ecef; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.tab.active { background: #0066cc; color: white; }
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+@media (max-width: 600px) {
+    header { flex-direction: column; text-align: center; }
+    .card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="brand">Sweetshop.com</h1>
+<p>the world's largest Sweets & bakeries shop</p>
+</header>
+
+<nav>
+<ul id="menu">
+<li><a href="home index.html">home</a></li>
+<li><a href="sweets.html">sweets</a></li>
+<li><a href="bakeries.html">Bakeries</a></li>
+</ul>
+</nav>
+
+<div class="container">
+<h1 class="page-title">My Profile</h1>
+
+<div class="tabs">
+<button class="tab active" data-tab="account">Account Info</button>
+<button class="tab" data-tab="edit">Edit Profile</button>
+<button class="tab" data-tab="addresses">Addresses</button>
+<button class="tab" data-tab="password">Change Password</button>
+</div>
+
+<!-- Account Info -->
+<div class="tab-section active" id="tab-account">
+<div class="card">
+<h2>Account Information</h2>
+<div class="info-grid">
+<div class="info-item"><div class="label">Full Name</div><div class="value" id="info-name">-</div></div>
+<div class="info-item"><div class="label">Email</div><div class="value" id="info-email">-</div></div>
+<div class="info-item"><div class="label">Mobile</div><div class="value" id="info-mobile">-</div></div>
+<div class="info-item"><div class="label">Member Since</div><div class="value" id="info-created">-</div></div>
+</div>
+</div>
+</div>
+
+<!-- Edit Profile -->
+<div class="tab-section" id="tab-edit">
+<div class="card">
+<h2>Edit Profile</h2>
+<div id="edit-alert"></div>
+<form id="edit-form">
+<div class="form-group">
+<label for="edit_name">Full Name</label>
+<input type="text" id="edit_name">
+<div class="field-error" data-error="edit_name"></div>
+</div>
+<div class="form-group">
+<label for="edit_email">Email Address</label>
+<input type="email" id="edit_email">
+<div class="field-error" data-error="edit_email"></div>
+</div>
+<div class="form-group">
+<label for="edit_mobile">Mobile Number</label>
+<input type="tel" id="edit_mobile" maxlength="10">
+<div class="field-error" data-error="edit_mobile"></div>
+</div>
+<button type="submit" class="btn-primary" id="edit-btn">Save Changes</button>
+</form>
+</div>
+</div>
+
+<!-- Addresses -->
+<div class="tab-section" id="tab-addresses">
+<div class="card">
+<h2>My Delivery Addresses</h2>
+<div id="addresses-list"></div>
+<div id="address-alert"></div>
+<div class="add-address">
+<h3 style="color:#0066cc;margin-bottom:15px;">Add New Address</h3>
+<div class="form-group">
+<label for="addr_label">Label (e.g., Home, Office)</label>
+<input type="text" id="addr_label" placeholder="Home">
+</div>
+<div class="form-group">
+<label for="addr_full">Full Address</label>
+<textarea id="addr_full" placeholder="House no, Street, City, Pin code"></textarea>
+<div class="field-error" data-error="addr_full"></div>
+</div>
+<button class="btn-primary" id="add-addr-btn">Add Address</button>
+</div>
+</div>
+</div>
+
+<!-- Change Password -->
+<div class="tab-section" id="tab-password">
+<div class="card">
+<h2>Change Password</h2>
+<div id="pw-alert"></div>
+<form id="pw-form">
+<div class="form-group">
+<label for="current_password">Current Password</label>
+<div class="password-wrapper">
+<input type="password" id="current_password">
+<button type="button" class="toggle-pw" data-target="current_password">Show</button>
+</div>
+<div class="field-error" data-error="current_password"></div>
+</div>
+<div class="form-group">
+<label for="new_password">New Password</label>
+<div class="password-wrapper">
+<input type="password" id="new_password">
+<button type="button" class="toggle-pw" data-target="new_password">Show</button>
+</div>
+<div class="field-error" data-error="new_password"></div>
+</div>
+<div class="form-group">
+<label for="confirm_password">Confirm New Password</label>
+<div class="password-wrapper">
+<input type="password" id="confirm_password">
+<button type="button" class="toggle-pw" data-target="confirm_password">Show</button>
+</div>
+<div class="field-error" data-error="confirm_password"></div>
+</div>
+<button type="submit" class="btn-primary" id="pw-btn">Change Password</button>
+</form>
+</div>
+</div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+(function() {
+    if (!Sweetshop.isLoggedIn()) {
+        // wait for loadUser then check
+    }
+
+    async function init() {
+        const user = await Sweetshop.loadUser();
+        if (!user) {
+            Sweetshop.redirectToLogin('profile.html');
+            return;
+        }
+        renderAccount(user);
+        document.getElementById('edit_name').value = user.full_name;
+        document.getElementById('edit_email').value = user.email;
+        document.getElementById('edit_mobile').value = user.mobile || '';
+        loadAddresses();
+    }
+
+    function renderAccount(u) {
+        document.getElementById('info-name').textContent = u.full_name;
+        document.getElementById('info-email').textContent = u.email;
+        document.getElementById('info-mobile').textContent = u.mobile || '-';
+        document.getElementById('info-created').textContent = (u.created_at || '').split(' ')[0] || '-';
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Toggle password
+    document.querySelectorAll('.toggle-pw').forEach(b => {
+        b.addEventListener('click', function() {
+            const t = document.getElementById(this.dataset.target);
+            const pw = t.type === 'password';
+            t.type = pw ? 'text' : 'password';
+            this.textContent = pw ? 'Hide' : 'Show';
+        });
+    });
+
+    function setError(field, msg) {
+        const err = document.querySelector(`[data-error="${field}"]`);
+        const input = document.getElementById(field);
+        if (err) err.textContent = msg || '';
+        if (input) input.classList.toggle('invalid', !!msg);
+    }
+    function showAlert(containerId, msg, type) {
+        document.getElementById(containerId).innerHTML = `<div class="alert ${type}">${Sweetshop.escapeHtml(msg)}</div>`;
+    }
+
+    // Edit profile
+    document.getElementById('edit-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setError('edit_name', ''); setError('edit_email', ''); setError('edit_mobile', '');
+        const full_name = document.getElementById('edit_name').value.trim();
+        const email = document.getElementById('edit_email').value.trim();
+        const mobile = document.getElementById('edit_mobile').value.trim();
+        let valid = true;
+        if (!full_name) { setError('edit_name', 'Full name is required'); valid = false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('edit_email', 'Valid email is required'); valid = false; }
+        if (!mobile || !/^\d{10}$/.test(mobile)) { setError('edit_mobile', '10-digit mobile required'); valid = false; }
+        if (!valid) return;
+        const btn = document.getElementById('edit-btn');
+        btn.disabled = true; btn.textContent = 'Saving...';
+        try {
+            const data = await Sweetshop.api('/api/profile', { method: 'PUT', body: { full_name, email, mobile } });
+            renderAccount(data.user);
+            await Sweetshop.loadUser();
+            showAlert('edit-alert', 'Profile updated successfully!', 'success');
+        } catch (err) {
+            showAlert('edit-alert', err.message || 'Update failed', 'error');
+        } finally {
+            btn.disabled = false; btn.textContent = 'Save Changes';
+        }
+    });
+
+    // Addresses
+    async function loadAddresses() {
+        try {
+            const data = await Sweetshop.api('/api/addresses');
+            renderAddresses(data.addresses);
+        } catch (err) { Sweetshop.showNotification(err.message, 'error'); }
+    }
+    function renderAddresses(addresses) {
+        const list = document.getElementById('addresses-list');
+        if (!addresses.length) {
+            list.innerHTML = '<p style="color:#666;">No addresses saved yet.</p>';
+            return;
+        }
+        list.innerHTML = addresses.map(a => `
+            <div class="address-item" data-id="${a.id}">
+                <div>
+                    <div class="addr-label">${Sweetshop.escapeHtml(a.label)}</div>
+                    <div>${Sweetshop.escapeHtml(a.full_address)}</div>
+                </div>
+                <div class="address-actions">
+                    <button class="btn-secondary" onclick="deleteAddress(${a.id})">Delete</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    window.deleteAddress = async function(id) {
+        if (!confirm('Delete this address?')) return;
+        try {
+            await Sweetshop.api('/api/addresses/' + id, { method: 'DELETE' });
+            loadAddresses();
+            Sweetshop.showNotification('Address deleted', 'success');
+        } catch (err) { Sweetshop.showNotification(err.message, 'error'); }
+    };
+    document.getElementById('add-addr-btn').addEventListener('click', async () => {
+        setError('addr_full', '');
+        const label = document.getElementById('addr_label').value.trim() || 'Home';
+        const full_address = document.getElementById('addr_full').value.trim();
+        if (!full_address) { setError('addr_full', 'Address is required'); return; }
+        try {
+            await Sweetshop.api('/api/addresses', { method: 'POST', body: { label, full_address } });
+            document.getElementById('addr_label').value = '';
+            document.getElementById('addr_full').value = '';
+            loadAddresses();
+            Sweetshop.showNotification('Address added', 'success');
+        } catch (err) { Sweetshop.showNotification(err.message, 'error'); }
+    });
+
+    // Change password
+    document.getElementById('pw-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setError('current_password', ''); setError('new_password', ''); setError('confirm_password', '');
+        const current_password = document.getElementById('current_password').value;
+        const new_password = document.getElementById('new_password').value;
+        const confirm_password = document.getElementById('confirm_password').value;
+        let valid = true;
+        if (!current_password) { setError('current_password', 'Current password is required'); valid = false; }
+        if (!new_password) { setError('new_password', 'New password is required'); valid = false; }
+        else if (new_password.length < 6) { setError('new_password', 'Password must be at least 6 characters'); valid = false; }
+        if (new_password !== confirm_password) { setError('confirm_password', 'Passwords do not match'); valid = false; }
+        if (!valid) return;
+        const btn = document.getElementById('pw-btn');
+        btn.disabled = true; btn.textContent = 'Changing...';
+        try {
+            await Sweetshop.api('/api/change-password', { method: 'PUT', body: { current_password, new_password } });
+            showAlert('pw-alert', 'Password changed successfully!', 'success');
+            document.getElementById('pw-form').reset();
+        } catch (err) {
+            showAlert('pw-alert', err.message || 'Failed to change password', 'error');
+        } finally {
+            btn.disabled = false; btn.textContent = 'Change Password';
+        }
+    });
+
+    init();
+})();
+</script>
+</body>
+</html>

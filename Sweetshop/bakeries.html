@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweetshop.com - Bakeries</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#brand {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0066cc;
+    margin: 0;
+}
+
+header p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+nav {
+    background-color: #0066cc;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.search-container {
+    display: flex;
+    gap: 5px;
+}
+
+#search {
+    width: 300px;
+    height: 40px;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+}
+
+#search-btn {
+    width: 100px;
+    height: 40px;
+    font-size: 16px;
+    border: none;
+    background-color: #004499;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+#search-btn:hover {
+    background-color: #003377;
+}
+
+#menu {
+    display: flex;
+    list-style: none;
+    gap: 0;
+}
+
+#menu a {
+    text-decoration: none;
+    color: #000000;
+    font-family: sans-serif;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    transition: background-color 0.3s;
+}
+
+#menu a:hover {
+    background-color: #e6f0ff;
+}
+
+section {
+    padding: 40px 30px;
+    border: 1px solid #0066cc;
+    margin: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #0066cc;
+    margin-bottom: 40px;
+    font-family: "Georgia", serif;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.product-card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0066cc;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 20px;
+    color: #000000;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#by_btn {
+    padding: 10px 25px;
+    border: 1px solid #0066cc;
+    background-color: #0066cc;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#by_btn:hover {
+    background-color: #004499;
+}
+
+footer {
+    background-color: #000000;
+    padding: 40px 30px;
+    color: #ffffff;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+#Contact_us {
+    flex: 1;
+    min-width: 300px;
+}
+
+#Contact_title {
+    font-family: "Georgia", serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+#Contact_details {
+    font-family: sans-serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #cccccc;
+}
+
+#social {
+    flex: 1;
+    min-width: 300px;
+    text-align: right;
+}
+
+#social h1 {
+    font-family: "Georgia", serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#social a {
+    display: inline-block;
+    margin-left: 15px;
+}
+
+#logo {
+    width: 50px;
+    height: 50px;
+    transition: transform 0.3s;
+}
+
+#logo:hover {
+    transform: scale(1.1);
+}
+
+#developer {
+    text-align: center;
+    color: #ffffff;
+    font-family: "Georgia", serif;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #search {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    #menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    #menu a {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    #social {
+        text-align: center;
+    }
+    
+    #social a {
+        margin: 0 10px;
+    }
+}
+/* Sweetshop footer refresh */
+.site-footer { padding: 0; color: #fff; background: #050505; }
+.footer-main { display: grid; grid-template-columns: 1.25fr .72fr 1.3fr .95fr; max-width: 1480px; margin: 0 auto; padding: 48px 34px 38px; }
+.footer-main > * { min-width: 0; padding: 0 34px; }
+.footer-main > * + * { border-left: 1px solid rgba(255,255,255,.82); }
+.footer-brand { padding-left: 0; }
+.footer-wordmark { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; font: 700 clamp(25px, 2.6vw, 38px)/1.1 Georgia, serif; letter-spacing: -.8px; white-space: nowrap; }
+.footer-cupcake { font-family: sans-serif; font-size: 54px; line-height: 1; }
+.footer-brand-blue { color: #1262f5; }
+.footer-tagline { max-width: 320px; margin: 12px 0 24px 68px; color: #f2f2f2; font: italic 18px/1.45 Georgia, serif; }
+.footer-divider { height: 1px; margin-bottom: 20px; background: rgba(255,255,255,.8); }
+.footer-description { max-width: 385px; color: #eee; font-size: 16px; line-height: 1.65; }
+.footer-heading { position: relative; width: max-content; max-width: 100%; margin: 0 0 22px; padding-bottom: 10px; color: #fff; font-size: 23px; font-weight: 700; }
+.footer-heading::after { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: #1262f5; content: ""; }
+.footer-links ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.footer-links a, .footer-contact a, .footer-contact-line { display: flex; align-items: center; gap: 14px; color: #eee; text-decoration: none; font-size: 16px; transition: color .2s ease, transform .2s ease; }
+.footer-links a span, .footer-contact > * > span:first-child { width: 20px; color: #fff; font-size: 21px; font-weight: 700; text-align: center; }
+.footer-links a:hover, .footer-contact a:hover { color: #4d8bff; transform: translateX(3px); }
+.footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.footer-contact .footer-heading { margin-bottom: 2px; }
+.footer-contact address, .footer-contact-line { display: flex; align-items: flex-start; gap: 14px; color: #eee; font-size: 16px; font-style: normal; line-height: 1.5; }
+.footer-social-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.footer-social-links a { display: grid; width: 48px; height: 48px; place-items: center; overflow: hidden; border-radius: 50%; background: #135ee8; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.footer-social-links a:hover { transform: translateY(-4px); background: #2878ff; box-shadow: 0 5px 16px rgba(18,98,245,.4); }
+.footer-social-links img { width: 27px; height: 27px; object-fit: contain; }
+.footer-signoff { margin: 25px 0 0; color: #9cc5ff; font: italic 27px/1.2 cursive; text-align: center; transform: rotate(-4deg); }
+.footer-copyright { position: relative; overflow: hidden; padding: 15px 20px; background: #082cbd; color: #fff; font-size: 15px; line-height: 1.5; text-align: center; }
+.footer-heart { color: #fa4141; font-size: 21px; vertical-align: -1px; }
+@media (max-width: 900px) {
+  .footer-main { grid-template-columns: 1fr 1fr; row-gap: 32px; padding: 38px 28px; }
+  .footer-main > * { padding: 0 24px; }
+  .footer-main > *:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .footer-main > *:nth-child(even) { border-left: 1px solid rgba(255,255,255,.82); }
+}
+@media (max-width: 560px) {
+  .footer-main { grid-template-columns: 1fr; gap: 28px; padding: 32px 22px; }
+  .footer-main > *, .footer-main > *:nth-child(even) { grid-column: 1; padding: 0; border-left: 0; }
+  .footer-main > * + * { padding-top: 24px; border-top: 1px solid rgba(255,255,255,.35); }
+  .footer-wordmark { font-size: 30px; }
+  .footer-cupcake { font-size: 46px; }
+  .footer-tagline { margin-left: 60px; font-size: 16px; }
+  .footer-heading { font-size: 21px; }
+  .footer-contact { align-items: flex-start; }
+  .footer-signoff { max-width: 280px; margin-left: auto; }
+  .footer-copyright { padding: 13px 18px; font-size: 13px; }
+  .copyright-separator { display: none; }
+  .copyright-credit { display: block; }
+}
+/* Keep global page section/navigation styles out of the footer and open up column spacing. */
+.site-footer .footer-main { max-width: none; grid-template-columns: minmax(300px, 1.25fr) minmax(190px, .75fr) minmax(330px, 1.3fr) minmax(230px, .9fr); padding: 52px clamp(28px, 4vw, 72px) 44px; }
+.site-footer .footer-main > section, .site-footer nav.footer-column { min-width: 0; margin: 0; padding: 0 36px; border: 0; border-radius: 0; background: transparent; }
+.site-footer .footer-main > :first-child { padding-left: 0; }
+.site-footer .footer-main > :last-child { padding-right: 0; }
+.site-footer .footer-main > * + * { border-left: 1px solid rgba(255,255,255,.72); }
+.site-footer nav.footer-column { display: block; align-items: initial; justify-content: initial; gap: 0; }
+.site-footer .footer-links ul { display: grid; gap: 14px; }
+.site-footer .footer-social-links { gap: 14px; }
+@media (max-width: 1100px) {
+  .site-footer .footer-main { grid-template-columns: 1fr 1fr; column-gap: 0; row-gap: 36px; padding: 42px 34px; }
+  .site-footer .footer-main > section, .site-footer nav.footer-column { padding: 0 30px; }
+  .site-footer .footer-main > :first-child, .site-footer .footer-main > :nth-child(3) { padding-left: 0; }
+  .site-footer .footer-main > :nth-child(2), .site-footer .footer-main > :nth-child(4) { padding-right: 0; }
+  .site-footer .footer-main > :nth-child(3) { border-left: 0; }
+}
+@media (max-width: 560px) {
+  .site-footer .footer-main { grid-template-columns: 1fr; row-gap: 26px; padding: 34px 22px; }
+  .site-footer .footer-main > section, .site-footer nav.footer-column { padding: 0; }
+  .site-footer .footer-main > * + * { padding-top: 24px; border-top: 1px solid rgba(255,255,255,.35); border-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="brand">Sweetshop.com</h1>
+<p>the world's largest Sweets & bakeries shop</p>
+</header>
+
+<nav>
+<form class="search-container">
+<input id="search" type="search" name="search" placeholder="search your sweet here"/>
+<input id="search-btn" type="submit" value="search"/>
+</form>
+
+<ul id="menu">
+<li><a href="home index.html">home</a></li>
+<li><a href="sweets.html">sweets</a></li>
+<li><a href="bakeries.html">Bakeries</a></li>
+<li><a href="home index.html#abt_us">About us</a></li>
+<li><a href="home index.html#Contact_us">Contact us</a></li>
+</ul>
+</nav>
+
+<section>
+<h1 class="section-title">Our Bakeries Collection</h1>
+<div class="products-grid">
+<div class="product-card">
+<img src="chavan/bakerie/a.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item A</div>
+<div class="product-price">₹150/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/b.jpg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item B</div>
+<div class="product-price">₹200/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/c.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item C</div>
+<div class="product-price">₹180/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/d.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item D</div>
+<div class="product-price">₹220/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/e.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item E</div>
+<div class="product-price">₹160/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/f.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item F</div>
+<div class="product-price">₹190/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/g.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item G</div>
+<div class="product-price">₹210/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/h.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item H</div>
+<div class="product-price">₹230/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/i.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item I</div>
+<div class="product-price">₹170/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/j.png" alt="Bakery Item"/>
+<div class="product-name">Bakery Item J</div>
+<div class="product-price">₹240/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/k.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item K</div>
+<div class="product-price">₹185/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/l.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item L</div>
+<div class="product-price">₹195/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/m.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item M</div>
+<div class="product-price">₹205/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/n.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item N</div>
+<div class="product-price">₹215/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/o.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item O</div>
+<div class="product-price">₹225/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/p.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item P</div>
+<div class="product-price">₹235/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/q.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item Q</div>
+<div class="product-price">₹245/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/s.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item S</div>
+<div class="product-price">₹255/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/t.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item T</div>
+<div class="product-price">₹265/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/u.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item U</div>
+<div class="product-price">₹275/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/w.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item W</div>
+<div class="product-price">₹285/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/x.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item X</div>
+<div class="product-price">₹295/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/y.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item Y</div>
+<div class="product-price">₹305/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/z.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item Z</div>
+<div class="product-price">₹315/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/1.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item 1</div>
+<div class="product-price">₹325/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/2.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item 2</div>
+<div class="product-price">₹335/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/3.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item 3</div>
+<div class="product-price">₹345/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/4.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item 4</div>
+<div class="product-price">₹355/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/5.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item 5</div>
+<div class="product-price">₹365/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+<div class="product-card">
+<img src="chavan/bakerie/6.jpeg" alt="Bakery Item"/>
+<div class="product-name">Bakery Item 6</div>
+<div class="product-price">₹375/kg</div>
+<a href="home index.html#frm_box"><button id="by_btn">Buy Now</button></a>
+</div>
+</div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <section class="footer-brand" aria-label="Sweetshop.com information">
+      <a class="footer-wordmark" href="home index.html" aria-label="Sweetshop.com home"><span class="footer-cupcake" aria-hidden="true">🧁</span><span>Sweetshop<span class="footer-brand-blue">.com</span></span></a>
+      <p class="footer-tagline">The world's largest sweets &amp; bakeries shop</p>
+      <div class="footer-divider"></div>
+      <p class="footer-description">Enjoy the sweetness of life with our delicious sweets and fresh bakeries.</p>
+    </section>
+    <nav class="footer-column footer-links" aria-label="Quick links">
+      <h2 class="footer-heading">Quick Links</h2>
+      <ul>
+        <li><a href="home index.html"><span aria-hidden="true">⌂</span>Home</a></li>
+        <li><a href="sweets.html"><span aria-hidden="true">♟</span>Sweets</a></li>
+        <li><a href="bakeries.html"><span aria-hidden="true">♨</span>Bakeries</a></li>
+        <li><a href="home index.html#peragraph"><span aria-hidden="true">ⓘ</span>About Us</a></li>
+        <li><a href="home index.html#Contact_us"><span aria-hidden="true">✉</span>Contact Us</a></li>
+      </ul>
+    </nav>
+    <section class="footer-column footer-contact" id="Contact_us">
+      <h2 class="footer-heading">Contact Us</h2>
+      <address><span aria-hidden="true">⌖</span><span>Adity Garden City, Pune</span></address>
+      <div class="footer-contact-line"><span aria-hidden="true">☎</span><span>+91 9322....00</span></div>
+      <a href="mailto:sweetshop8@gmail.com"><span aria-hidden="true">✉</span><span>sweetshop8@gmail.com</span></a>
+    </section>
+    <section class="footer-column footer-social">
+      <h2 class="footer-heading">Follow Us</h2>
+      <div class="footer-social-links">
+        <a href="#" aria-label="Facebook"><img src="chavan/fb.png" alt="" /></a>
+        <a href="#" aria-label="LinkedIn"><img src="chavan/li.png" alt="" /></a>
+        <a href="#" aria-label="Twitter"><img src="chavan/tw.png" alt="" /></a>
+      </div>
+      <p class="footer-signoff">Life is sweeter<br />with Sweetshop!</p>
+    </section>
+  </div>
+  <div class="footer-copyright">© 2025 Sweetshop.com <span class="copyright-separator">|</span> All Rights Reserved. <span class="copyright-credit">Designed with <span class="footer-heart" aria-label="love">♥</span> for Sweet Lovers</span></div>
+</footer>
+
+<script src="auth.js"></script>
+<script src="script.js"></script></body>
+</html>
+
+
+
