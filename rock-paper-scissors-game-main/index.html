@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Rock Paper Scissors Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-card">
+        <header class="game-header">
+            <span class="game-icon" aria-hidden="true">🎮</span>
+            <h1>Rock Paper Scissors Game</h1>
+            <p>Choose your move to play a round.</p>
+        </header>
+
+        <section class="game-section" aria-labelledby="move-title">
+            <h2 id="move-title">Make your move</h2>
+            <div class="choices" role="group" aria-label="Choose rock, paper, or scissors">
+                <button class="choice" id="rock" type="button">
+                    <span class="choice-icon" aria-hidden="true">✊</span>
+                    <span>Rock</span>
+                </button>
+                <button class="choice" id="paper" type="button">
+                    <span class="choice-icon" aria-hidden="true">✋</span>
+                    <span>Paper</span>
+                </button>
+                <button class="choice" id="scissors" type="button">
+                    <span class="choice-icon" aria-hidden="true">✌️</span>
+                    <span>Scissors</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="score-board" aria-label="Scoreboard">
+            <div class="score">
+                <p class="score-label">You</p>
+                <p class="score-value" id="user-score">8</p>
+            </div>
+            <div class="score-divider" aria-hidden="true"></div>
+            <div class="score">
+                <p class="score-label">Computer</p>
+                <p class="score-value" id="comp-score">14</p>
+            </div>
+        </section>
+
+        <section class="result-card is-draw" id="result-card" aria-live="polite" aria-atomic="true">
+            <p class="result-title" id="msg">Ready when you are</p>
+            <p class="result-detail" id="result-detail">Choose rock, paper, or scissors to begin.</p>
+        </section>
+
+        <button class="play-again" id="play-again" type="button">
+            <span aria-hidden="true">↻</span>
+            Play Again
+        </button>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
